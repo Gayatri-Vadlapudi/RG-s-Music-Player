@@ -1,0 +1,39 @@
+.song-card {
+  flex: 0 0 180px;
+  background-color: #1f1f1f;
+  color: #fff;
+  border-radius: 15px;
+  text-align: center;
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  scroll-snap-align: center;
+}
+
+.song-cover {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.song-title {
+  font-size: 14px;
+  margin: 10px 0 4px;
+}
+
+.song-artist {
+  font-size: 12px;
+  color: #bbb;
+}
+
+.song-card.active {
+  transform: scale(1.12);
+  box-shadow: 0 0 20px rgba(255, 64, 129, 0.6);
+  border: 2px solid #ff4081;
+}
+
+.song-card:hover {
+  transform: scale(1.05);
+}

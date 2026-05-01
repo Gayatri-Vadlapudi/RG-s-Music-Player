@@ -1,0 +1,97 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(145deg, #121212, #1e1e1e);
+  color: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  margin: 40px auto;
+  box-shadow: 0 0 30px rgba(255, 64, 129, 0.3);
+}
+
+.cover {
+  width: 360px;           /* fixed size */
+  height: 220px;
+  border-radius: 7%;     /* ✅ makes it circular */
+  object-fit: cover;
+  box-shadow: 0 0 30px rgba(255, 64, 129, 0.5);
+  margin-bottom: 20px;
+  transition: transform 0.4s ease;
+}
+
+/* ✅ Optional: add spinning animation when song is playing */
+.cover.playing {
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  margin: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.controls button:hover {
+  transform: scale(1.2);
+  color: #ff4081;
+}
+
+.song-list-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.carousel-button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  margin: 0 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-button:hover {
+  transform: scale(1.08);
+  background: rgba(255, 64, 129, 0.18);
+}
+
+.song-list {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 16px 0;
+  scroll-behavior: smooth;
+  flex: 1;
+  scroll-snap-type: x mandatory;
+}
+
+.song-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.song-list::-webkit-scrollbar-thumb {
+  background-color: #555;
+  border-radius: 10px;
+}
